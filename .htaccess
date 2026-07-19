@@ -1,0 +1,20 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# --- KEAMANAN TAMBAHAN UNTUK SIDANG KOMPRE ---
+
+# 1. Jangan izinkan orang melihat daftar file (Directory Listing)
+Options -Indexes
+
+# 2. Blokir akses ke file .env dan file sistem lainnya agar tidak bisa didownload
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "^(artisan|composer\.json|package\.json|webpack\.mix\.js)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
