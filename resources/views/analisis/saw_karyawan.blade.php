@@ -46,7 +46,7 @@
         </div>
     </div>
     <div class="overflow-x-auto">
-        <table class="w-full text-sm text-left">
+        <table class="w-full text-sm text-left whitespace-nowrap">
             <thead class="bg-amber-50 text-amber-800 text-xs font-bold uppercase tracking-wider border-b border-amber-100">
                 <tr>
                     <th class="px-4 py-3 w-8">No</th>
@@ -105,7 +105,7 @@
         </div>
     </div>
     <div class="overflow-x-auto">
-        <table class="w-full text-sm text-left">
+        <table class="w-full text-sm text-left whitespace-nowrap">
             <thead class="bg-blue-50 text-blue-800 text-xs font-bold uppercase tracking-wider border-b border-blue-100">
                 <tr>
                     <th class="px-4 py-3 w-8">No</th>
@@ -144,7 +144,7 @@
         </div>
     </div>
     <div class="overflow-x-auto">
-        <table class="w-full text-sm text-left">
+        <table class="w-full text-sm text-left whitespace-nowrap">
             <thead class="bg-emerald-50 text-emerald-800 text-xs font-bold uppercase tracking-wider border-b border-emerald-100">
                 <tr>
                     <th class="px-4 py-3 text-center w-20">Peringkat</th>
@@ -391,7 +391,7 @@ new Chart(document.getElementById('chartSAW'), {
             </h3>
         </div>
         <div class="overflow-x-auto">
-            <table class="w-full text-sm">
+            <table class="w-full text-sm whitespace-nowrap">
                 <thead>
                     <tr class="bg-slate-50 text-slate-500 text-xs font-bold uppercase tracking-wider border-b border-slate-100">
                         <th class="px-5 py-3 text-center w-44">Rentang Nilai V<sub>i</sub></th>
@@ -505,7 +505,7 @@ new Chart(document.getElementById('chartSAW'), {
                         Matriks X (Asli)
                     </p>
                     <div class="overflow-hidden rounded-xl border border-slate-200 text-xs">
-                        <table class="w-full text-center">
+                        <table class="w-full text-center whitespace-nowrap">
                             <thead class="bg-slate-100 text-slate-600 font-bold">
                                 <tr><th class="py-2 px-3">Alt.</th><th class="py-2 px-3">C1</th><th class="py-2 px-3">C2</th></tr>
                             </thead>
@@ -526,7 +526,7 @@ new Chart(document.getElementById('chartSAW'), {
                         Normalisasi R = X / Max
                     </p>
                     <div class="overflow-hidden rounded-xl border border-blue-100 text-xs">
-                        <table class="w-full text-center">
+                        <table class="w-full text-center whitespace-nowrap">
                             <thead class="bg-blue-50 text-blue-700 font-bold">
                                 <tr><th class="py-2 px-3">Alt.</th><th class="py-2 px-3">R1</th><th class="py-2 px-3">R2</th></tr>
                             </thead>
@@ -547,7 +547,7 @@ new Chart(document.getElementById('chartSAW'), {
                         Nilai V<sub>i</sub> = Σ(W × R)
                     </p>
                     <div class="overflow-hidden rounded-xl border border-emerald-100 text-xs">
-                        <table class="w-full text-center">
+                        <table class="w-full text-center whitespace-nowrap">
                             <thead class="bg-emerald-50 text-emerald-700 font-bold">
                                 <tr><th class="py-2 px-3">Alt.</th><th class="py-2 px-3">Perhitungan</th><th class="py-2 px-3">V<sub>i</sub></th></tr>
                             </thead>

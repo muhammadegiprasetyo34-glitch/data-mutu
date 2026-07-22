@@ -30,7 +30,7 @@
     </div>
 
     <div class="p-0 overflow-x-auto">
-        <table class="w-full text-left border-collapse">
+        <table class="w-full text-left border-collapse whitespace-nowrap">
             <thead>
                 <tr class="custom-glass-header border-b border-white/50 text-xs uppercase tracking-wider text-gray-600 font-bold">
                     <th class="p-4 text-center w-12">No</th>

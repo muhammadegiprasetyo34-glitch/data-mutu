@@ -110,7 +110,7 @@
             </div>
 
             <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-sm">
+                <table class="w-full text-left border-collapse text-sm whitespace-nowrap">
                     <thead>
                         <tr class="bg-slate-50 border-b border-gray-100 text-slate-500 font-bold">
                             <th class="p-4 w-12 text-center">No</th>

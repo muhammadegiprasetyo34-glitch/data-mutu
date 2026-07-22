@@ -116,26 +116,46 @@
                 </div>
                 <div>
                     <label class="block text-sm font-semibold text-slate-700 mb-2">Program Studi <span class="text-red-500">*</span></label>
-                    <div class="relative">
-                        <select name="program_studi" required class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-100 focus:border-blue-500 outline-none appearance-none transition-all text-slate-700 cursor-pointer">
+                    <div id="program-studi-select-container" class="relative">
+                        <select name="program_studi" id="program_studi_select" required onchange="checkCustomOption(this, 'program-studi')" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-100 focus:border-blue-500 outline-none appearance-none transition-all text-slate-700 cursor-pointer">
                             <option value="">-- Pilih Program Studi --</option>
                             @foreach($programStudiOptions as $prodi)
                                 <option value="{{ $prodi }}" {{ old('program_studi', $responden->program_studi) === $prodi ? 'selected' : '' }}>{{ $prodi }}</option>
                             @endforeach
+                            <option value="custom" class="font-bold text-blue-600">➕ Tambah Program Studi Baru...</option>
                         </select>
                         <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-400"><i class="fa-solid fa-chevron-down text-xs"></i></div>
+                    </div>
+                    <div id="program-studi-input-container" class="hidden relative mt-2">
+                        <input type="text" id="program_studi_input" name="program_studi_custom" placeholder="Ketik Program Studi baru..."
+                               class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-blue-100 focus:border-blue-500 outline-none transition-all text-slate-700 dark:text-slate-200">
+                        <div class="absolute inset-y-0 right-0 flex items-center pr-2">
+                            <button type="button" onclick="cancelCustomOption('program-studi')" class="p-1.5 text-slate-400 hover:text-red-500 rounded-lg transition-colors" title="Batal">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
                     </div>
                     @error('program_studi') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
                 </div>
                 <div>
                     <label class="block text-sm font-semibold text-slate-700 mb-2">Jenis Responden <span class="text-red-500">*</span></label>
-                    <div class="relative">
-                        <select name="jenis_responden" required class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-100 focus:border-blue-500 outline-none appearance-none transition-all text-slate-700 cursor-pointer">
+                    <div id="jenis-responden-select-container" class="relative">
+                        <select name="jenis_responden" id="jenis_responden_select" required onchange="checkCustomOption(this, 'jenis-responden')" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-100 focus:border-blue-500 outline-none appearance-none transition-all text-slate-700 cursor-pointer">
                             @foreach($jenisMahasiswaOptions as $value => $label)
                                 <option value="{{ $value }}" {{ old('jenis_responden', $responden->jenis_responden) === $value ? 'selected' : '' }}>{{ $label }}</option>
                             @endforeach
+                            <option value="custom" class="font-bold text-blue-600">➕ Tambah Jenis Responden Baru...</option>
                         </select>
                         <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-400"><i class="fa-solid fa-chevron-down text-xs"></i></div>
+                    </div>
+                    <div id="jenis-responden-input-container" class="hidden relative mt-2">
+                        <input type="text" id="jenis_responden_input" name="jenis_responden_custom" placeholder="Ketik Jenis Responden baru..."
+                               class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-blue-100 focus:border-blue-500 outline-none transition-all text-slate-700 dark:text-slate-200">
+                        <div class="absolute inset-y-0 right-0 flex items-center pr-2">
+                            <button type="button" onclick="cancelCustomOption('jenis-responden')" class="p-1.5 text-slate-400 hover:text-red-500 rounded-lg transition-colors" title="Batal">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
                     </div>
                     @error('jenis_responden') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
                 </div>
@@ -164,4 +184,36 @@
         </form>
     </div>
 </div>
+
+<script>
+function checkCustomOption(select, type) {
+    if (select.value === 'custom') {
+        document.getElementById(type + '-select-container').classList.add('hidden');
+        select.removeAttribute('required');
+        
+        const inputContainer = document.getElementById(type + '-input-container');
+        inputContainer.classList.remove('hidden');
+        
+        const input = document.getElementById(type.replace('-', '_') + '_input');
+        input.setAttribute('required', 'required');
+        input.focus();
+    }
+}
+
+function cancelCustomOption(type) {
+    const inputContainer = document.getElementById(type + '-input-container');
+    inputContainer.classList.add('hidden');
+    
+    const input = document.getElementById(type.replace('-', '_') + '_input');
+    input.removeAttribute('required');
+    input.value = '';
+    
+    const selectContainer = document.getElementById(type + '-select-container');
+    selectContainer.classList.remove('hidden');
+    
+    const select = document.getElementById(type.replace('-', '_') + '_select');
+    select.setAttribute('required', 'required');
+    select.value = '';
+}
+</script>
 @endsection

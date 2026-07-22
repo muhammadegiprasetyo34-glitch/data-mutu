@@ -60,16 +60,28 @@ class PeriodeEvaluasiController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'semester'        => 'required|string|in:Ganjil,Genap,Pendek',
-            'tahun_akademik'  => 'required|string|max:20',
-            'tanggal_mulai'   => 'required|date',
-            'tanggal_selesai' => 'required|date|after_or_equal:tanggal_mulai',
-            'status_aktif'    => 'nullable|in:aktif,tidak_aktif',
+            'semester'              => 'required|string|in:Ganjil,Genap,Pendek',
+            'tahun_akademik'        => 'nullable|string|max:20',
+            'tahun_akademik_custom' => 'nullable|string|max:20',
+            'tanggal_mulai'         => 'required|date',
+            'tanggal_selesai'       => 'required|date|after_or_equal:tanggal_mulai',
+            'status_aktif'          => 'nullable|in:aktif,tidak_aktif',
         ]);
+
+        $tahunAkademik = $validated['tahun_akademik'] ?? null;
+        if ($tahunAkademik === 'custom' || empty($tahunAkademik)) {
+            $tahunAkademik = $validated['tahun_akademik_custom'] ?? null;
+        }
+
+        if (empty($tahunAkademik)) {
+            return back()->withInput()->withErrors(['tahun_akademik' => 'Tahun akademik wajib dipilih atau diisi.']);
+        }
+
+        $validated['tahun_akademik'] = $tahunAkademik;
 
         $tahun = explode('/', $validated['tahun_akademik'])[0];
         $semMap = ['Ganjil' => '1', 'Genap' => '2', 'Pendek' => '3'];
-        $validated['nama_periode'] = $tahun . '-' . $semMap[$validated['semester']];
+        $validated['nama_periode'] = $tahun . $semMap[$validated['semester']];
         $validated['status_aktif'] = $validated['status_aktif'] ?? 'tidak_aktif';
         $validated['is_force_aktif'] = false;
 
@@ -87,6 +99,9 @@ class PeriodeEvaluasiController extends Controller
         $periode              = PeriodeEvaluasi::findOrFail($id);
         $namaPeriodeOptions   = $this->getNamaPeriodeOptions();
         $tahunAkademikOptions = $this->getTahunAkademikOptions();
+        if (!in_array($periode->tahun_akademik, $tahunAkademikOptions)) {
+            $tahunAkademikOptions[] = $periode->tahun_akademik;
+        }
         return view('periode_evaluasi.edit', compact('periode', 'namaPeriodeOptions', 'tahunAkademikOptions'));
     }
 
@@ -98,16 +113,28 @@ class PeriodeEvaluasiController extends Controller
         $periode = PeriodeEvaluasi::findOrFail($id);
 
         $validated = $request->validate([
-            'semester'        => 'required|string|in:Ganjil,Genap,Pendek',
-            'tahun_akademik'  => 'required|string|max:20',
-            'tanggal_mulai'   => 'required|date',
-            'tanggal_selesai' => 'required|date|after_or_equal:tanggal_mulai',
-            'status_aktif'    => 'nullable|in:aktif,tidak_aktif',
+            'semester'              => 'required|string|in:Ganjil,Genap,Pendek',
+            'tahun_akademik'        => 'nullable|string|max:20',
+            'tahun_akademik_custom' => 'nullable|string|max:20',
+            'tanggal_mulai'         => 'required|date',
+            'tanggal_selesai'       => 'required|date|after_or_equal:tanggal_mulai',
+            'status_aktif'          => 'nullable|in:aktif,tidak_aktif',
         ]);
+
+        $tahunAkademik = $validated['tahun_akademik'] ?? null;
+        if ($tahunAkademik === 'custom' || empty($tahunAkademik)) {
+            $tahunAkademik = $validated['tahun_akademik_custom'] ?? null;
+        }
+
+        if (empty($tahunAkademik)) {
+            return back()->withInput()->withErrors(['tahun_akademik' => 'Tahun akademik wajib dipilih atau diisi.']);
+        }
+
+        $validated['tahun_akademik'] = $tahunAkademik;
 
         $tahun = explode('/', $validated['tahun_akademik'])[0];
         $semMap = ['Ganjil' => '1', 'Genap' => '2', 'Pendek' => '3'];
-        $validated['nama_periode'] = $tahun . '-' . $semMap[$validated['semester']];
+        $validated['nama_periode'] = $tahun . $semMap[$validated['semester']];
         $validated['is_force_aktif'] = false;
 
         $periode->update($validated);

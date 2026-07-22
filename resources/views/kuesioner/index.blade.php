@@ -48,7 +48,7 @@
         class="list-tab-content {{ $index === 0 ? '' : 'hidden' }} overflow-x-auto"
         data-jenis="{{ $jenis->nama_jenis }}">
 
-        <table class="w-full text-left border-collapse">
+        <table class="w-full text-left border-collapse whitespace-nowrap">
             <thead>
                 <tr class="table-header border-gray-100 text-xs uppercase tracking-wider text-gray-500 font-semibold">
                     {{-- Checkbox Select All --}}
@@ -82,7 +82,7 @@
                             onchange="updateSelectedCount()">
                     </td>
                     <td class="p-4 text-center text-gray-500 font-medium">{{ ($kuesionerByJenis[$jenis->id]->currentPage() - 1) * $kuesionerByJenis[$jenis->id]->perPage() + $loop->iteration }}</td>
-                    <td class="p-4 font-semibold text-gray-800">{{ $k->judul_kuesioner }}</td>
+                    <td class="p-4 font-semibold text-gray-800 whitespace-normal min-w-[250px] max-w-md">{{ $k->judul_kuesioner }}</td>
                     @if(str_contains(strtolower($jenis->nama_jenis), 'karyawan') || str_contains(strtolower($jenis->nama_jenis), 'tendik'))
                         <td class="p-4">
                             @if($k->karyawan)

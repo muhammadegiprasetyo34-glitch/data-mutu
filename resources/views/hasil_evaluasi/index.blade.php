@@ -134,7 +134,7 @@
 
     {{-- Table --}}
     <div class="overflow-x-auto">
-        <table class="w-full text-left" style="border-collapse: separate; border-spacing: 0;">
+        <table class="w-full text-left whitespace-nowrap" style="border-collapse: separate; border-spacing: 0;">
             <thead>
                 <tr style="background: rgba(248,250,252,0.8); border-bottom: 1px solid rgba(203,213,225,0.4);">
                     <th class="px-6 py-4 w-12 text-center text-[11px] uppercase tracking-widest text-slate-400 font-bold">No</th>

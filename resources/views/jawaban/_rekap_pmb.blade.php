@@ -144,7 +144,8 @@
                 </h4>
             </div>
             
-            <table class="w-full text-sm text-left">
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left whitespace-nowrap">
                 <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-700/50 uppercase">
                     <tr>
                         <th class="px-4 py-3 min-w-[200px]">Indikator / Pertanyaan</th>
@@ -184,6 +185,7 @@
                     </tr>
                 </tfoot>
             </table>
+            </div>
         </div>
         @else
             <div class="text-center p-10 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">

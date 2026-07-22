@@ -454,7 +454,7 @@
                 </h4>
             </div>
             <div class="overflow-x-auto custom-scrollbar">
-                <table class="w-full text-sm text-left border-collapse">
+                <table class="w-full text-sm text-left border-collapse whitespace-nowrap">
                     <thead>
                         <tr class="bg-slate-50 text-slate-700 border-b-2 border-slate-200">
                             <th class="px-4 py-3 border-r border-slate-200 text-center font-bold">Rentang Nilai Indeks (%)</th>

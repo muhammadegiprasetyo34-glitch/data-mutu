@@ -98,6 +98,8 @@ class KuesionerController extends Controller
             'karyawan_id'                      => 'nullable|exists:responden,id',
             // Khusus Tugas Akhir
             'daftar_dosen'                     => 'nullable|string',
+            // Kata Pengantar
+            'kata_pengantar'                   => 'nullable|string',
         ], [
             'periode_id.required'             => 'Periode evaluasi wajib dipilih.',
             'judul_kuesioner.required'        => 'Judul kuesioner wajib diisi.',
@@ -120,6 +122,7 @@ class KuesionerController extends Controller
                         'jenis_evaluasi'  => $validated['jenis_evaluasi'],
                         'metode_hitung'   => $metode,
                         'status'          => $status,
+                        'kata_pengantar'  => $validated['kata_pengantar'] ?? null,
                     ]);
                     $this->simpanPertanyaan($kuesioner->id, $pertanyaanList);
                 } else {
@@ -131,6 +134,7 @@ class KuesionerController extends Controller
                         'jenis_evaluasi'  => $validated['jenis_evaluasi'],
                         'metode_hitung'   => $metode,
                         'status'          => $status,
+                        'kata_pengantar'  => $validated['kata_pengantar'] ?? null,
                     ]);
                     $this->simpanPertanyaan($kuesioner->id, $pertanyaanList);
                 }
@@ -149,6 +153,7 @@ class KuesionerController extends Controller
                 'metode_hitung'   => $metode,
                 'status'          => $status,
                 'daftar_dosen'    => $validated['daftar_dosen'] ?? null,
+                'kata_pengantar'  => $validated['kata_pengantar'] ?? null,
             ]);
             $this->simpanPertanyaan($kuesioner->id, $pertanyaanList);
         });
@@ -226,6 +231,7 @@ class KuesionerController extends Controller
             'status'          => 'nullable|in:aktif,tidak_aktif',
             'karyawan_id'     => 'nullable|exists:responden,id',
             'daftar_dosen'    => 'nullable|string',
+            'kata_pengantar'  => 'nullable|string',
         ]);
 
         $karyawan_id = null;
@@ -241,6 +247,7 @@ class KuesionerController extends Controller
             'metode_hitung'   => self::getMetodeHitungOtomatis($validated['jenis_evaluasi']),
             'status'          => $validated['status'] ?? $kuesioner->status,
             'daftar_dosen'    => $validated['daftar_dosen'] ?? $kuesioner->daftar_dosen,
+            'kata_pengantar'  => $validated['kata_pengantar'] ?? $kuesioner->kata_pengantar,
         ]);
 
         if ($karyawan_id) {
@@ -250,6 +257,12 @@ class KuesionerController extends Controller
                       ->orWhere('karyawan_dinilai_id', '!=', $karyawan_id);
                 })
                 ->update(['karyawan_dinilai_id' => $karyawan_id]);
+        }
+
+        if ($validated['jenis_evaluasi'] === 'Kinerja Karyawan' && $request->has('apply_to_all_kinerja')) {
+            Kuesioner::where('periode_id', $kuesioner->periode_id)
+                ->where('jenis_evaluasi', 'Kinerja Karyawan')
+                ->update(['kata_pengantar' => $validated['kata_pengantar'] ?? null]);
         }
 
         return redirect()->route('kuesioner.index')
@@ -392,23 +405,29 @@ class KuesionerController extends Controller
             return "\n";
         }
 
-        $text = '';
-        if (method_exists($element, 'getText')) {
-            $t = $element->getText();
-            $text .= is_array($t) ? implode(' ', $t) : $t;
-        } 
-        
+        // Jika elemen merupakan container (punya children),
+        // kumpulkan dari children-nya saja untuk menghindari duplikasi
+        // (karena beberapa container juga me-return gabungan dari children-nya jika dipanggil getText).
         if (method_exists($element, 'getElements')) {
+            $text = '';
             foreach ($element->getElements() as $child) {
                 $childText = $this->extractTextFromWordElement($child);
                 // Tambahkan spasi jika teks sebelumnya bukan spasi/newline
-                if ($text !== '' && !preg_match('/\s$/', $text) && $childText !== '' && !preg_match('/^\s/', $childText)) {
+                if ($text !== '' && !preg_match('/(?:\s|\n)$/u', $text) && $childText !== '' && !preg_match('/^(?:\s|\n)/u', $childText)) {
                     $text .= ' ';
                 }
                 $text .= $childText;
             }
+            return $text;
         }
-        return $text;
+
+        // Jika tidak punya children (misal elemen Text murni), ambil getText()
+        if (method_exists($element, 'getText')) {
+            $t = $element->getText();
+            return is_array($t) ? implode(' ', $t) : (string)$t;
+        } 
+        
+        return '';
     }
 
     /**
@@ -546,32 +565,33 @@ class KuesionerController extends Controller
      */
     private function collectParagraphLines($element, array &$lines): void
     {
-        // Jika elemen punya teks langsung (Text, TextRun, dll.)
-        if (method_exists($element, 'getText')) {
-            $t = $element->getText();
-            if (is_string($t)) {
-                $line = trim($t);
-                if ($line !== '') {
-                    $lines[] = $line;
-                }
+        // Elemen block-level yang mewakili 1 baris/paragraf:
+        if ($element instanceof \PhpOffice\PhpWord\Element\TextRun
+            || $element instanceof \PhpOffice\PhpWord\Element\ListItem
+            || $element instanceof \PhpOffice\PhpWord\Element\ListItemRun
+            || $element instanceof \PhpOffice\PhpWord\Element\Title) {
+            
+            $full = trim($this->extractTextFromWordElement($element));
+            if ($full !== '') {
+                $lines[] = $full;
             }
+            return; // STOP rekursi ke anak-anaknya agar baris tidak diduplikasi
         }
 
-        // Jika elemen adalah container (punya getElements), ekstrak anak-anaknya
+        // Jika bukan elemen block-level tapi merupakan container (misalnya Section, Table, Cell)
         if (method_exists($element, 'getElements')) {
-            // Untuk TextRun / ListItem / ListItemRun: ambil teks gabungan
-            if ($element instanceof \PhpOffice\PhpWord\Element\TextRun
-                || $element instanceof \PhpOffice\PhpWord\Element\ListItem
-                || $element instanceof \PhpOffice\PhpWord\Element\ListItemRun) {
-                $full = trim($this->extractTextFromWordElement($element));
-                if ($full !== '') {
-                    $lines[] = $full;
-                }
-                // Juga rekursi ke anak agar teks individu tidak terlewat
-            }
-
             foreach ($element->getElements() as $child) {
                 $this->collectParagraphLines($child, $lines);
+            }
+            return;
+        }
+
+        // Jika elemen ini tidak punya anak tapi punya text
+        if (method_exists($element, 'getText')) {
+            $t = $element->getText();
+            $line = trim(is_array($t) ? implode(' ', $t) : (string)$t);
+            if ($line !== '') {
+                $lines[] = $line;
             }
         }
     }
@@ -654,6 +674,18 @@ class KuesionerController extends Controller
                                         }
 
                                         $description = trim(end($parts));
+                                        
+                                        // Hapus duplikasi kalimat dalam deskripsi jika ada
+                                        $descSentences = array_map('trim', explode('.', $description));
+                                        $descSentences = array_filter($descSentences, function($val) {
+                                            return strlen(trim($val)) > 2;
+                                        });
+                                        $descSentences = array_unique($descSentences);
+                                        
+                                        $description = implode('. ', $descSentences);
+                                        if (!empty($description) && !str_ends_with($description, '.')) {
+                                            $description .= '.';
+                                        }
                                         
                                         // Gabungkan kembali dengan enter setelah judul dan setelah Deskripsi:
                                         $teks = $title . "\nDeskripsi:\n" . $description;

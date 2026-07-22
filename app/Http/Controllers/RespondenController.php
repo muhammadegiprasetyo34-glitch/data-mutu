@@ -16,7 +16,7 @@ class RespondenController extends Controller
      */
     private function getProgramStudiOptions(): array
     {
-        return [
+        $defaults = [
             'Sistem Informasi',
             'Informatika',
             'Desain Komunikasi Visual',
@@ -24,6 +24,14 @@ class RespondenController extends Controller
             'Pendidikan Teknologi Informasi',
             'Bisnis Digital',
         ];
+
+        $fromDb = Responden::whereNotNull('program_studi')
+                    ->where('program_studi', '!=', '')
+                    ->distinct()
+                    ->pluck('program_studi')
+                    ->toArray();
+
+        return array_values(array_unique(array_merge($defaults, $fromDb)));
     }
 
     /**
@@ -31,10 +39,23 @@ class RespondenController extends Controller
      */
     private function getJenisMahasiswaOptions(): array
     {
-        return [
+        $defaults = [
             'mahasiswa_ta'        => 'Mahasiswa Tugas Akhir',
             'mahasiswa_pmb_pkkmb' => 'Mahasiswa PMB & PKKMB',
         ];
+
+        $fromDb = Responden::whereNotNull('jenis_responden')
+                    ->whereNotIn('jenis_responden', ['mahasiswa_ta', 'mahasiswa_pmb_pkkmb', 'tenaga_kependidikan'])
+                    ->where('jenis_responden', '!=', '')
+                    ->distinct()
+                    ->pluck('jenis_responden')
+                    ->toArray();
+
+        foreach ($fromDb as $jenis) {
+            $defaults[$jenis] = $jenis;
+        }
+
+        return $defaults;
     }
 
     public function index(Request $request)
@@ -116,8 +137,13 @@ class RespondenController extends Controller
      */
     private function storeMahasiswa(Request $request)
     {
-        $prodiValid = implode(',', $this->getProgramStudiOptions());
-        $jenisValid = implode(',', array_keys($this->getJenisMahasiswaOptions()));
+        if ($request->input('program_studi') === 'custom') {
+            $request->merge(['program_studi' => $request->input('program_studi_custom')]);
+        }
+
+        if ($request->input('jenis_responden') === 'custom') {
+            $request->merge(['jenis_responden' => $request->input('jenis_responden_custom')]);
+        }
 
         $validated = $request->validate([
             'nim'             => 'required|string|max:20|unique:responden,nim',
@@ -126,17 +152,16 @@ class RespondenController extends Controller
                 'required', 'email', 'max:255',
                 Rule::unique('users', 'email')->ignore($request->nim, 'username')
             ],
-            'program_studi'   => 'required|string|in:' . $prodiValid,
-            'jenis_responden' => 'required|string|in:' . $jenisValid,
+            'program_studi'   => 'required|string',
+            'jenis_responden' => 'required|string',
         ], [
             'nim.required'             => 'NIM wajib diisi.',
             'nim.unique'               => 'NIM sudah terdaftar.',
             'email.required'           => 'Email wajib diisi.',
             'email.unique'             => 'Email sudah digunakan oleh akun lain.',
             'nama_lengkap.required'    => 'Nama lengkap wajib diisi.',
-            'program_studi.required'   => 'Program studi wajib dipilih.',
-            'program_studi.in'         => 'Program studi tidak valid.',
-            'jenis_responden.required' => 'Jenis responden wajib dipilih.',
+            'program_studi.required'   => 'Program studi wajib dipilih atau diisi.',
+            'jenis_responden.required' => 'Jenis responden wajib dipilih atau diisi.',
         ]);
 
         $this->buatAkunUser($validated['email'], $validated['nama_lengkap'], $validated['nim']);
@@ -255,8 +280,13 @@ class RespondenController extends Controller
 
     private function updateMahasiswa(Request $request, Responden $responden)
     {
-        $prodiValid = implode(',', $this->getProgramStudiOptions());
-        $jenisValid = implode(',', array_keys($this->getJenisMahasiswaOptions()));
+        if ($request->input('program_studi') === 'custom') {
+            $request->merge(['program_studi' => $request->input('program_studi_custom')]);
+        }
+
+        if ($request->input('jenis_responden') === 'custom') {
+            $request->merge(['jenis_responden' => $request->input('jenis_responden_custom')]);
+        }
 
         $validated = $request->validate([
             'nim'             => 'required|string|max:20|unique:responden,nim,' . $responden->id,
@@ -265,9 +295,17 @@ class RespondenController extends Controller
                 'required', 'email', 'max:255',
                 Rule::unique('users', 'email')->ignore($request->nim, 'username')
             ],
-            'program_studi'   => 'required|string|in:' . $prodiValid,
-            'jenis_responden' => 'required|string|in:' . $jenisValid,
+            'program_studi'   => 'required|string',
+            'jenis_responden' => 'required|string',
             'status_validasi' => 'nullable|in:valid,tidak,pending',
+        ], [
+            'nim.required'             => 'NIM wajib diisi.',
+            'nim.unique'               => 'NIM sudah terdaftar.',
+            'email.required'           => 'Email wajib diisi.',
+            'email.unique'             => 'Email sudah digunakan oleh akun lain.',
+            'nama_lengkap.required'    => 'Nama lengkap wajib diisi.',
+            'program_studi.required'   => 'Program studi wajib dipilih atau diisi.',
+            'jenis_responden.required' => 'Jenis responden wajib dipilih atau diisi.',
         ]);
 
         $responden->update($validated);

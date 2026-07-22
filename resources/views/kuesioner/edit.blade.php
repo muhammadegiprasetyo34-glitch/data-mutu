@@ -61,6 +61,23 @@
                     </div>
                 </div>
 
+                {{-- Kata Pengantar --}}
+                <div class="col-span-1 md:col-span-2">
+                    <label class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Kata Pengantar Kuesioner (Opsional)</label>
+                    <div class="relative group">
+                        <div class="absolute top-3 left-0 flex items-center pl-4 pointer-events-none">
+                            <i class="fa-solid fa-align-left text-slate-400"></i>
+                        </div>
+                        <textarea name="kata_pengantar" rows="3" class="w-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-blue-100 focus:border-blue-500 transition-all text-slate-700 dark:text-slate-200 outline-none placeholder-slate-400" placeholder="Masukkan kata pengantar khusus untuk kuesioner ini jika ada...">{{ old('kata_pengantar', $kuesioner->kata_pengantar) }}</textarea>
+                    </div>
+                    @if($kuesioner->jenis_evaluasi === 'Kinerja Karyawan')
+                    <div class="mt-2 flex items-center gap-2 bg-blue-50/50 p-2.5 rounded-lg border border-blue-100">
+                        <input type="checkbox" name="apply_to_all_kinerja" id="apply_to_all_kinerja" value="1" class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500">
+                        <label for="apply_to_all_kinerja" class="text-xs text-blue-800 font-medium">Terapkan kata pengantar ini ke seluruh kuesioner Kinerja Tendik pada periode yang sama</label>
+                    </div>
+                    @endif
+                </div>
+
                 {{-- Jenis Evaluasi --}}
                 <div class="col-span-1 md:col-span-2">
                     <label class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Jenis Evaluasi <span class="text-red-500">*</span></label>

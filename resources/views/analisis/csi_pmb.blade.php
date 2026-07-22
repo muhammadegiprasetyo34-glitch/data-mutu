@@ -57,7 +57,7 @@
         <p class="text-xs text-slate-400 mt-0.5">Rumus: CSI = (Total Skor / (n × p × 5)) × 100%</p>
     </div>
     <div class="overflow-x-auto">
-        <table class="w-full text-sm text-left">
+        <table class="w-full text-sm text-left whitespace-nowrap">
             <thead class="bg-emerald-50 text-emerald-800 text-xs font-bold uppercase tracking-wider border-b border-emerald-100">
                 <tr>
                     <th class="px-4 py-3">Judul Kuesioner</th>

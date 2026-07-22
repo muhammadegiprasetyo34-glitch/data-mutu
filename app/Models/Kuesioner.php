@@ -23,6 +23,7 @@ class Kuesioner extends Model
         'metode_hitung',
         'status',
         'daftar_dosen',
+        'kata_pengantar',
     ];
 
     /**

@@ -54,7 +54,7 @@
 
 <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
     <div class="overflow-x-auto">
-        <table class="w-full text-sm text-left">
+        <table class="w-full text-sm text-left whitespace-nowrap">
             <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold">
                 <tr>
                     <th class="px-6 py-4">No</th>

@@ -38,6 +38,10 @@
                 class="w-full text-2xl font-bold border-0 border-b-2 border-slate-200 focus:border-indigo-500 outline-none pb-2 text-slate-800 bg-transparent transition-colors"
                 value="{{ old('judul_kuesioner') }}">
         </div>
+        <div class="mb-4">
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Kata Pengantar Kuesioner (Opsional)</label>
+            <textarea name="kata_pengantar" rows="3" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-100 focus:border-indigo-400 outline-none" placeholder="Masukkan kata pengantar khusus untuk kuesioner ini jika ada...">{{ old('kata_pengantar') }}</textarea>
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <div>
                 <label class="block text-xs font-semibold text-slate-500 mb-1">Periode Evaluasi <span class="text-red-500">*</span></label>
@@ -140,6 +144,11 @@
             <div class="mb-4">
                 <label class="block text-sm font-bold text-slate-700 mb-1">Judul Kuesioner <span class="text-red-500">*</span></label>
                 <input type="text" name="judul_kuesioner" required class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-100 focus:border-indigo-400 outline-none">
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-sm font-bold text-slate-700 mb-1">Kata Pengantar Kuesioner (Opsional)</label>
+                <textarea name="kata_pengantar" rows="3" class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-100 focus:border-indigo-400 outline-none" placeholder="Masukkan kata pengantar khusus untuk kuesioner ini jika ada..."></textarea>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">

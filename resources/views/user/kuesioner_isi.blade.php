@@ -45,11 +45,15 @@
                 <h2 class="text-xl font-bold tracking-tight">Kata Pengantar</h2>
             </div>
             <div class="space-y-3 text-sm leading-relaxed text-teal-50">
-                <p>Assalamu'alaikum Warahmatullahi Wabarakatuh.</p>
-                <p>Dalam rangka meningkatkan mutu layanan dan kualitas pendidikan, kami memohon kesediaan Anda untuk berpartisipasi dalam pengisian kuesioner evaluasi ini.</p>
-                <p>Jawaban yang Anda berikan bersifat <strong class="text-white">rahasia</strong> dan hanya digunakan untuk kepentingan evaluasi internal.</p>
-                <p class="font-semibold text-white">Atas perhatian dan kerjasamanya, kami ucapkan terima kasih.</p>
-                <p class="text-teal-200 text-xs pt-1">— Tim Penjaminan Mutu Internal (PMI) —</p>
+                @if($kuesioner->kata_pengantar)
+                    {!! nl2br(e($kuesioner->kata_pengantar)) !!}
+                @else
+                    <p>Assalamu'alaikum Warahmatullahi Wabarakatuh.</p>
+                    <p>Dalam rangka meningkatkan mutu layanan dan kualitas pendidikan, kami memohon kesediaan Anda untuk berpartisipasi dalam pengisian kuesioner evaluasi ini.</p>
+                    <p>Jawaban yang Anda berikan bersifat <strong class="text-white">rahasia</strong> dan hanya digunakan untuk kepentingan evaluasi internal.</p>
+                    <p class="font-semibold text-white">Atas perhatian dan kerjasamanya, kami ucapkan terima kasih.</p>
+                    <p class="text-teal-200 text-xs pt-1">— Tim Penjaminan Mutu Internal (PMI) —</p>
+                @endif
             </div>
         </div>
     </div>

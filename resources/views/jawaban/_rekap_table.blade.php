@@ -1,5 +1,5 @@
 <div class="overflow-x-auto">
-    <table class="w-full text-left border-collapse text-sm">
+    <table class="w-full text-left border-collapse text-sm whitespace-nowrap">
         <thead>
         <tr class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500 font-semibold border-b border-slate-100">
             <th class="px-5 py-3 w-10 text-center">#</th>

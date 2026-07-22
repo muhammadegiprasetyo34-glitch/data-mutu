@@ -47,27 +47,47 @@
                     </div>
                 </div>
 
-                {{-- Tahun Akademik (Poin #3: dropdown, tidak diketik) --}}
+                {{-- Tahun Akademik (Poin #3: dropdown, dengan opsi tambah manual) --}}
                 <div class="col-span-1 md:col-span-2">
                     <label class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Tahun Akademik <span class="text-red-500">*</span></label>
-                    <div class="relative group">
+                    
+                    {{-- Container Select --}}
+                    <div id="tahun-akademik-select-container" class="relative group">
                         <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
                             <i class="fa-solid fa-graduation-cap text-slate-400 group-focus-within:text-blue-500 transition-colors"></i>
                         </div>
-                        <select name="tahun_akademik" required
+                        <select name="tahun_akademik" id="tahun_akademik_select" required onchange="checkTahunAkademik(this)"
                                class="w-full pl-11 pr-10 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900 focus:border-blue-500 dark:focus:border-blue-500 transition-all text-slate-700 dark:text-slate-200 outline-none appearance-none cursor-pointer">
                             <option value="">-- Pilih Tahun Akademik --</option>
                             @foreach($tahunAkademikOptions as $tahun)
                                 <option value="{{ $tahun }}" {{ old('tahun_akademik') == $tahun ? 'selected' : '' }}>{{ $tahun }}</option>
                             @endforeach
+                            <option value="custom" class="font-bold text-blue-600">➕ Tambah Tahun Akademik Baru...</option>
                         </select>
                         <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none">
                             <i class="fa-solid fa-chevron-down text-slate-400 text-xs"></i>
                         </div>
                     </div>
+
+                    {{-- Container Input Custom --}}
+                    <div id="tahun-akademik-input-container" class="hidden relative group mt-2">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
+                            <i class="fa-solid fa-graduation-cap text-slate-400 group-focus-within:text-blue-500 transition-colors"></i>
+                        </div>
+                        <input type="text" id="tahun_akademik_input" name="tahun_akademik_custom" placeholder="Contoh: 2035/2036"
+                               class="w-full pl-11 pr-10 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900 focus:border-blue-500 dark:focus:border-blue-500 transition-all text-slate-700 dark:text-slate-200 outline-none">
+                        <div class="absolute inset-y-0 right-0 flex items-center pr-2">
+                            <button type="button" onclick="cancelCustomTahun()" class="p-1.5 text-slate-400 hover:text-red-500 rounded-lg transition-colors" title="Batal">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                    @error('tahun_akademik')
+                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
 
-                {{-- Tanggal Mulai (Poin #4: format Indonesia dd/mm/yyyy via flatpickr) --}}
+                {{-- Tanggal Mulai --}}
                 <div class="col-span-1">
                     <label class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Tanggal Mulai <span class="text-red-500">*</span></label>
                     <div class="relative group">
@@ -121,4 +141,40 @@
         </form>
     </div>
 </div>
+<script>
+    flatpickr(".datepicker", {
+        dateFormat: "Y-m-d",
+        allowInput: true
+    });
+
+    function checkTahunAkademik(select) {
+        if (select.value === 'custom') {
+            document.getElementById('tahun-akademik-select-container').classList.add('hidden');
+            select.removeAttribute('required');
+            
+            const inputContainer = document.getElementById('tahun-akademik-input-container');
+            inputContainer.classList.remove('hidden');
+            
+            const input = document.getElementById('tahun_akademik_input');
+            input.setAttribute('required', 'required');
+            input.focus();
+        }
+    }
+
+    function cancelCustomTahun() {
+        const inputContainer = document.getElementById('tahun-akademik-input-container');
+        inputContainer.classList.add('hidden');
+        
+        const input = document.getElementById('tahun_akademik_input');
+        input.removeAttribute('required');
+        input.value = '';
+        
+        const selectContainer = document.getElementById('tahun-akademik-select-container');
+        selectContainer.classList.remove('hidden');
+        
+        const select = document.getElementById('tahun_akademik_select');
+        select.setAttribute('required', 'required');
+        select.value = '';
+    }
+</script>
 @endsection

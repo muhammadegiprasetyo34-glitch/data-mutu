@@ -64,7 +64,7 @@
     {{-- ===== TABEL DINAMIS BERDASARKAN JENIS EVALUASI ===== --}}
     @foreach($jenisEvaluasiList as $index => $jenis)
     <div id="list-{{ $jenis->id }}" class="list-tab-content {{ $index === 0 ? '' : 'hidden' }} overflow-x-auto">
-        <table class="w-full text-left border-collapse">
+        <table class="w-full text-left border-collapse whitespace-nowrap">
             <thead>
                 <tr class="table-header border-gray-100 text-xs uppercase tracking-wider text-gray-500 font-semibold">
                     <th class="p-4 text-center w-12">No</th>
