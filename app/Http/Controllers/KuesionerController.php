@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use App\Models\Kuesioner;
 use App\Models\Pertanyaan;
 use App\Models\PeriodeEvaluasi;
@@ -79,7 +80,7 @@ class KuesionerController extends Controller
         $validated = $request->validate([
             'periode_id'                       => 'required|exists:periode_evaluasi,id',
             'judul_kuesioner'                  => 'required|string|max:255',
-            'jenis_evaluasi'                   => 'required|string|in:PMB & PKKMB,Tugas Akhir,Kinerja Karyawan,Evaluasi Umum',
+            'jenis_evaluasi'                   => ['required', 'string', Rule::in(\App\Models\JenisEvaluasi::pluck('nama_jenis')->toArray())],
             'status'                           => 'nullable|in:aktif,tidak_aktif',
             'pertanyaan'                       => 'nullable|array',
             'pertanyaan.*.teks'                => 'required_with:pertanyaan|string|max:1000',
@@ -227,7 +228,7 @@ class KuesionerController extends Controller
         $validated = $request->validate([
             'periode_id'      => 'required|exists:periode_evaluasi,id',
             'judul_kuesioner' => 'required|string|max:255',
-            'jenis_evaluasi'  => 'required|string|in:PMB & PKKMB,Tugas Akhir,Kinerja Karyawan,Evaluasi Umum',
+            'jenis_evaluasi'  => ['required', 'string', Rule::in(\App\Models\JenisEvaluasi::pluck('nama_jenis')->toArray())],
             'status'          => 'nullable|in:aktif,tidak_aktif',
             'karyawan_id'     => 'nullable|exists:responden,id',
             'daftar_dosen'    => 'nullable|string',

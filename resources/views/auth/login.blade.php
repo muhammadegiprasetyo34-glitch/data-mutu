@@ -141,20 +141,16 @@
         }
     }">
         
-        <!-- Left Side: Image -->
-        <div class="hidden md:block w-[45%] relative bg-slate-900">
-            <!-- Background Image -->
-            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mountain" class="absolute inset-0 w-full h-full object-cover opacity-60">
-            
-            <!-- Content overlay -->
-            <div class="absolute inset-0 p-12 flex flex-col justify-center text-white z-10">
-                <h2 class="text-4xl font-light mb-4">Selamat Datang di Website SIDAMU</h2>
-                <p class="text-sm text-slate-200 mb-8 max-w-xs leading-relaxed">
-                    Sistem Informasi Data Mutu memfasilitasi evaluasi pelayanan dan kinerja secara terpadu untuk peningkatan kualitas berkelanjutan.
+        <!-- Left Side: Logo & Branding -->
+        <div class="hidden md:block w-[45%] relative" style="background: linear-gradient(135deg, #0369a1 0%, #0ea5e9 50%, #38bdf8 100%);">
+            <!-- Content -->
+            <div class="absolute inset-0 p-12 flex flex-col items-center justify-center text-white z-10">
+                <img src="{{ asset('logo.png') }}" alt="Logo Universitas Metamedia" class="w-44 h-44 object-contain mb-6 drop-shadow-lg">
+                <h2 class="text-2xl font-bold text-center mb-2 tracking-wide">Universitas Metamedia</h2>
+                <div class="w-16 h-1 bg-white/60 rounded-full mb-4"></div>
+                <p class="text-sm text-blue-100 text-center max-w-xs leading-relaxed">
+                    Sistem Informasi Data Mutu (SIDAMU) — memfasilitasi evaluasi pelayanan dan kinerja secara terpadu untuk peningkatan kualitas berkelanjutan.
                 </p>
-                <button class="px-6 py-2 border border-white rounded-full w-fit hover:bg-white hover:text-slate-900 transition-colors text-sm font-medium">
-                    Learn More
-                </button>
             </div>
 
             <!-- Wavy SVG Separator -->

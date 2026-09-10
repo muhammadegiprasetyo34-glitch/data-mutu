@@ -14,6 +14,17 @@
         <div class="mb-4 p-4 bg-red-50 border-l-4 border-red-500 text-red-700 rounded-r-lg">{{ session('error') }}</div>
     @endif
 
+    @if($errors->any())
+        <div class="mb-4 p-4 bg-red-50 border-l-4 border-red-500 text-red-700 rounded-r-lg">
+            <p class="font-semibold mb-1">Terdapat kesalahan pada input:</p>
+            <ul class="list-disc list-inside text-sm">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     {{-- ── TABS ── --}}
     <div class="flex border-b border-slate-200 mb-6">
         <button type="button" id="tab-manual" onclick="switchTab('manual')" class="px-6 py-3 font-semibold text-sm border-b-2 border-indigo-600 text-indigo-600 transition-colors">
@@ -245,6 +256,7 @@ const metodeMap = {
     'Kinerja Karyawan': { label: 'SAW (Simple Additive Weighting)',   cls: 'text-amber-700 bg-amber-100 border border-amber-200'    },
     'Evaluasi Umum':    { label: 'Skala Likert (Umum)',               cls: 'text-blue-700 bg-blue-100 border border-blue-200'       },
 };
+const metodeDefault = { label: 'Skala Likert', cls: 'text-teal-700 bg-teal-100 border border-teal-200' };
 
 function checkJenisEvaluasi(mode) {
     if (mode === 'import') return; // Import is always Kinerja Karyawan
@@ -273,7 +285,7 @@ function checkJenisEvaluasi(mode) {
     const badge = document.getElementById('metode-badge');
     const inner = document.getElementById('metode-badge-inner');
     const text  = document.getElementById('metode-text');
-    const meta  = metodeMap[select.value];
+    const meta  = metodeMap[select.value] || (select.value ? metodeDefault : null);
     if (meta) {
         badge.classList.remove('hidden');
         inner.className = 'inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full ' + meta.cls;
